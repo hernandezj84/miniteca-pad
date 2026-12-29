@@ -1,6 +1,6 @@
 // Miniteca pad: guarda la app para que abra sin internet.
 // Cambia VERSION cuando subas cambios para forzar la actualización.
-const VERSION = 'miniteca-v1';
+const VERSION = 'miniteca-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
