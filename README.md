@@ -1,21 +1,23 @@
 # Miniteca pad
 
-Botonera de sonidos para fiestas, pensada para iPhone.
+A party soundboard, designed for iPhone.
 
-## Publicar en GitLab Pages
+## Publish on GitHub Pages
 
-1. Crea un proyecto nuevo en GitLab (puede ser privado o público).
-2. Sube esta carpeta tal cual: `public/`, `.gitlab-ci.yml` y este README.
-3. GitLab ejecuta el pipeline solo. Cuando termine (1-2 min), la dirección aparece en
-   **Deploy → Pages** del proyecto, algo como `https://TU-USUARIO.gitlab.io/miniteca-pad/`.
+1. Create a new repository on GitHub. On the free plan it must be public to use Pages.
+2. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push this folder as is to the `main` branch: `public/`, `.github/` and this README.
+4. GitHub runs the deployment automatically; you can follow it in the **Actions** tab. When it
+   finishes (1-2 min), the address appears under **Settings → Pages**, something like
+   `https://YOUR-USERNAME.github.io/miniteca-pad/`.
 
-## Instalar en el iPhone
+## Install on the iPhone
 
-1. Abre esa dirección en Safari.
-2. Compartir → "Añadir a pantalla de inicio".
-3. Abre la app desde el icono y carga tus sonidos ahí.
+1. Open that address in Safari.
+2. Share → "Add to Home Screen".
+3. Open the app from its icon and load your sounds there.
 
-## Actualizar
+## Update
 
-Sube los cambios y, en `public/sw.js`, cambia `VERSION` (por ejemplo a `miniteca-v2`).
-Abre la app con internet dos veces para que tome la versión nueva.
+In `public/sw.js`, change `VERSION` (for example to `miniteca-v4`), then push your changes to `main`.
+Open the app twice while online so it picks up the new version.

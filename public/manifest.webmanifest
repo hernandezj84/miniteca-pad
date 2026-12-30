@@ -1,8 +1,8 @@
 {
   "name": "Miniteca pad",
   "short_name": "Miniteca",
-  "description": "Botonera de sonidos para fiestas",
-  "lang": "es",
+  "description": "Party soundboard",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

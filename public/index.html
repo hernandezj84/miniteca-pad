@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -40,13 +40,13 @@ input[type=range]{flex:1;accent-color:var(--gold);height:32px}
 </style>
 <header>
   <h1>Miniteca pad</h1>
-  <div id="store">Preparando…</div>
+  <div id="store">Getting ready…</div>
 </header>
 <div class="bar">
-  <button id="stop">■ Parar todo</button>
-  <button id="edit" aria-pressed="false">✎ Editar</button>
+  <button id="stop">■ Stop all</button>
+  <button id="edit" aria-pressed="false">✎ Edit</button>
 </div>
-<label class="vol">Volumen <input id="master" type="range" min="0" max="1.5" step="0.01" value="1"></label>
+<label class="vol">Volume <input id="master" type="range" min="0" max="1.5" step="0.01" value="1"></label>
 
 <style>
 #grid{flex:1;padding:4px 14px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:10px;touch-action:none}
@@ -68,10 +68,10 @@ body.editing .pad{outline:2px dashed #fff8;outline-offset:-6px}
 #bulk{flex:none;padding:0 12px;font-size:14px;display:none}
 body.editing #bulk{display:block}
 </style>
-<main id="grid" aria-label="Botones de sonido"></main>
+<main id="grid" aria-label="Sound buttons"></main>
 <div class="foot">
-  <div id="pages" aria-label="Páginas"></div>
-  <button id="bulk">⤓ Cargar varios</button>
+  <div id="pages" aria-label="Pages"></div>
+  <button id="bulk">⤓ Load several</button>
 </div>
 
 <style>
@@ -101,29 +101,29 @@ input[type=file]{display:none}
 </style>
 <dialog id="dlg">
   <div class="sheet">
-    <h2 id="dTitle">Editar botón</h2>
-    <label class="f">Nombre <input id="dName" type="text" maxlength="40" autocomplete="off"></label>
+    <h2 id="dTitle">Edit button</h2>
+    <label class="f">Name <input id="dName" type="text" maxlength="40" autocomplete="off"></label>
     <div class="row" id="dColors" aria-label="Color"></div>
     <div>
-      <div class="note" style="margin-bottom:6px">Modo</div>
+      <div class="note" style="margin-bottom:6px">Mode</div>
       <div class="seg" id="dMode"></div>
     </div>
-    <p class="note">↻ Reiniciar: cada toque lo arranca de nuevo (efecto miniteca) · ≋ Superponer · ∞ Bucle: toca para encender o apagar · ✋ Mantener: suena mientras lo presionas.</p>
+    <p class="note">↻ Restart: each tap starts it again (DJ stutter effect) · ≋ Overlap · ∞ Loop: tap to turn on or off · ✋ Hold: plays while you press it.</p>
     <div class="row">
-      <button id="fileBtn">♫ Elegir sonido</button>
-      <button id="rec">● Grabar voz</button>
-      <button id="test">▶ Probar</button>
+      <button id="fileBtn">♫ Choose sound</button>
+      <button id="rec">● Record voice</button>
+      <button id="test">▶ Test</button>
     </div>
     <p class="note" id="dInfo"></p>
     <canvas id="wave"></canvas>
     <div class="trim">
-      <span>Inicio</span><input id="dStart" type="range" min="0" max="1" step="0.01" value="0"><output id="oStart">0.00 s</output>
-      <span>Final</span><input id="dEnd" type="range" min="0" max="1" step="0.01" value="1"><output id="oEnd">0.00 s</output>
-      <span>Volumen</span><input id="dVol" type="range" min="0" max="1.5" step="0.01" value="1"><output id="oVol">100%</output>
+      <span>Start</span><input id="dStart" type="range" min="0" max="1" step="0.01" value="0"><output id="oStart">0.00 s</output>
+      <span>End</span><input id="dEnd" type="range" min="0" max="1" step="0.01" value="1"><output id="oEnd">0.00 s</output>
+      <span>Volume</span><input id="dVol" type="range" min="0" max="1.5" step="0.01" value="1"><output id="oVol">100%</output>
     </div>
     <div class="row">
-      <button class="danger" id="dClear">Quitar sonido</button>
-      <button id="done">Listo</button>
+      <button class="danger" id="dClear">Remove sound</button>
+      <button id="done">Done</button>
     </div>
   </div>
 </dialog>
@@ -139,16 +139,16 @@ input[type=file]{display:none}
 #go{background:var(--gold);color:#2a0509;font-size:22px;font-weight:800;min-height:72px;border-radius:22px}
 </style>
 <div id="gate"><div>
-  <h2 id="gTitle">¡A bailar!</h2>
-  <p id="gText">Toca para activar el sonido. En el iPhone quita el modo silencio y sube el volumen.</p>
-  <button id="go">▶ Empezar</button>
+  <h2 id="gTitle">Let's dance!</h2>
+  <p id="gText">Tap to turn on the sound. On iPhone, turn off silent mode and turn up the volume.</p>
+  <button id="go">▶ Start</button>
 </div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const COLORS=['#ff3b5c','#ffc23d','#2ec4b6','#4d9bff','#ff8a1f','#9bdc3c','#ff6fb5','#f4ece1'];
-const MODES=[['restart','↻','Reiniciar'],['overlap','≋','Superponer'],['loop','∞','Bucle'],['hold','✋','Mantener']];
+const MODES=[['restart','↻','Restart'],['overlap','≋','Overlap'],['loop','∞','Loop'],['hold','✋','Hold']];
 const KEYS='1234567890qw';
 const PER=12,MAXPAGES=9;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -172,9 +172,9 @@ newCtx();
 let awake=false;
 function sleep(first){
   awake=false;stopRecQuiet();
-  $('gTitle').textContent=first?'¡A bailar!':'Sonido en pausa';
-  $('gText').textContent=first?'Toca para activar el sonido. En el iPhone quita el modo silencio y sube el volumen.':'El teléfono pausó el audio. Toca para seguir.';
-  $('go').textContent=first?'▶ Empezar':'▶ Continuar';
+  $('gTitle').textContent=first?'Let\'s dance!':'Sound paused';
+  $('gText').textContent=first?'Tap to turn on the sound. On iPhone, turn off silent mode and turn up the volume.':'The phone paused the audio. Tap to continue.';
+  $('go').textContent=first?'▶ Start':'▶ Continue';
   $('gate').hidden=false;
 }
 async function wake(){
@@ -194,10 +194,10 @@ let pads=[],editing=false,cur=null,page=0;
 
 /* ---------- storage ---------- */
 let idb=null,storeOk=true;
-function setStore(ok,msg){storeOk=ok;$('store').textContent=msg||(ok?'Tus sonidos se guardan en este teléfono.':'Este navegador no deja guardar: vuelve a cargar tus sonidos antes de la fiesta.')}
+function setStore(ok,msg){storeOk=ok;$('store').textContent=msg||(ok?'Your sounds are saved on this phone.':'This browser does not allow saving: load your sounds again before the party.')}
 function openDB(){return new Promise(r=>{try{const q=indexedDB.open('miniteca',1);q.onupgradeneeded=()=>q.result.createObjectStore('pads',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch(e){r(null)}})}
 function rec(p){return{id:p.id,ord:p.ord,name:p.name,color:p.color,mode:p.mode,vol:p.vol,start:p.start,end:p.end,synth:p.synth||null,raw:p.raw||null}}
-function save(p){if(!idb)return;try{const tx=idb.transaction('pads','readwrite');tx.objectStore('pads').put(rec(p));tx.onerror=()=>setStore(false,'No se pudo guardar este sonido (¿memoria llena?). Seguirá sonando hasta que cierres la app.')}catch(e){setStore(false)}}
+function save(p){if(!idb)return;try{const tx=idb.transaction('pads','readwrite');tx.objectStore('pads').put(rec(p));tx.onerror=()=>setStore(false,'This sound could not be saved (storage full?). It will keep working until you close the app.')}catch(e){setStore(false)}}
 function saveAll(){pads.forEach((p,i)=>{p.ord=i;save(p)})}
 function all(){return new Promise(r=>{if(!idb)return r([]);try{const q=idb.transaction('pads').objectStore('pads').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})}
 
@@ -221,7 +221,7 @@ const SYNTH={
   laser:()=>render(.4,o=>{const s=o.createOscillator(),g=o.createGain();s.type='square';s.frequency.setValueAtTime(1900,0);s.frequency.exponentialRampToValueAtTime(180,.32);
     g.gain.setValueAtTime(.2,0);g.gain.exponentialRampToValueAtTime(.001,.36);s.connect(g).connect(o.destination);s.start(0)})
 };
-const DEFAULTS=[['¡Corneta!','horn',0],['Sirena','siren',1],['Bombo','kick',2],['Palmas','clap',3],['¡Bingo!','bell',4],['Láser','laser',5]];
+const DEFAULTS=[['Air horn!','horn',0],['Siren','siren',1],['Kick','kick',2],['Claps','clap',3],['Bingo!','bell',4],['Laser','laser',5]];
 
 /* ---------- pads & pages ---------- */
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
@@ -240,15 +240,15 @@ async function decode(p){
 
 function label(p,k){
   const m=MODES.find(x=>x[0]===p.mode)||MODES[0];
-  return `<b>${esc(p.name||(p.buf?'Sin nombre':'+ Vacío'))}</b><small><span>${m[1]} ${m[2]}</span><span>${k}</span></small>`;
+  return `<b>${esc(p.name||(p.buf?'Untitled':'+ Empty'))}</b><small><span>${m[1]} ${m[2]}</span><span>${k}</span></small>`;
 }
 function draw(){
   pads.forEach(p=>p.el=null);
   const vis=pads.slice(page*PER,page*PER+PER);
-  $('grid').innerHTML=vis.map((p,j)=>`<button class="pad${p.buf?'':' empty'}" data-i="${page*PER+j}" style="--c:${esc(p.color)}" aria-label="${esc(p.name||'Botón vacío')}">${label(p,KEYS[j].toUpperCase())}</button>`).join('');
+  $('grid').innerHTML=vis.map((p,j)=>`<button class="pad${p.buf?'':' empty'}" data-i="${page*PER+j}" style="--c:${esc(p.color)}" aria-label="${esc(p.name||'Empty button')}">${label(p,KEYS[j].toUpperCase())}</button>`).join('');
   vis.forEach((p,j)=>{p.el=$('grid').children[j];mark(p)});
   const n=pageCount();
-  $('pages').innerHTML=Array.from({length:n},(_,i)=>`<button data-p="${i}" aria-current="${i===page}" aria-label="Página ${i+1}">${i+1}</button>`).join('')+(editing&&n<MAXPAGES?`<button data-p="add" aria-label="Agregar página">+</button>`:'');
+  $('pages').innerHTML=Array.from({length:n},(_,i)=>`<button data-p="${i}" aria-current="${i===page}" aria-label="Page ${i+1}">${i+1}</button>`).join('')+(editing&&n<MAXPAGES?`<button data-p="add" aria-label="Add page">+</button>`:'');
 }
 function mark(p){if(p.el)p.el.classList.toggle('on',(voices.get(p.id)||[]).length>0)}
 
@@ -317,7 +317,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const j=KEYS.indexOf(e.key.toLowerCase());const p=pads[page*PER+j];if(j>-1&&p&&p.mode==='hold')stopPad(p,.03)});
 
 $('stop').addEventListener('click',stopAll);
-$('edit').addEventListener('click',()=>{editing=!editing;$('edit').setAttribute('aria-pressed',editing);document.body.classList.toggle('editing',editing);$('edit').textContent=editing?'✓ Terminar':'✎ Editar';draw()});
+$('edit').addEventListener('click',()=>{editing=!editing;$('edit').setAttribute('aria-pressed',editing);document.body.classList.toggle('editing',editing);$('edit').textContent=editing?'✓ Finish':'✎ Edit';draw()});
 $('master').addEventListener('input',e=>{master.gain.value=+e.target.value;try{localStorage.setItem('mt-vol',e.target.value)}catch(x){}});
 try{const v=localStorage.getItem('mt-vol');if(v){$('master').value=v;master.gain.value=+v}}catch(e){}
 
@@ -334,7 +334,7 @@ async function loadInto(p,file){
 }
 $('fileN').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
-  $('store').textContent=`Cargando ${files.length} sonido(s)…`;
+  $('store').textContent=`Loading ${files.length} sound(s)…`;
   let ok=0,bad=0,full=0;
   for(const f of files){
     let p=pads.find(x=>!x.buf);
@@ -342,7 +342,7 @@ $('fileN').addEventListener('change',async e=>{
     (await loadInto(p,f))?ok++:bad++;
   }
   saveAll();draw();
-  setStore(storeOk,`${ok} sonido(s) cargados${bad?`, ${bad} no se pudieron leer`:''}${full?`, ${full} no caben`:''}. `+(storeOk?'Quedan guardados en este teléfono.':'Este navegador no deja guardarlos.'));
+  setStore(storeOk,`${ok} sound(s) loaded${bad?`, ${bad} could not be read`:''}${full?`, ${full} did not fit`:''}. `+(storeOk?'They are saved on this phone.':'This browser does not allow saving them.'));
 });
 $('bulk').addEventListener('click',()=>$('fileN').click());
 
@@ -360,7 +360,7 @@ function syncEditor(){
   $('dStart').value=p.start||0;$('dEnd').value=p.end>0?p.end:d;
   $('oStart').textContent=fmt($('dStart').value);$('oEnd').textContent=fmt($('dEnd').value);
   $('dVol').value=p.vol;$('oVol').textContent=Math.round(p.vol*100)+'%';
-  $('dInfo').textContent=p.buf?`Duración: ${d.toFixed(2)} s`+(p.synth?' · sonido de prueba':''):(p.err?'No se pudo leer ese archivo. Prueba con mp3, wav o m4a.':'Sin sonido todavía. Elige un mp3, wav o m4a, o graba tu voz.');
+  $('dInfo').textContent=p.buf?`Duration: ${d.toFixed(2)} s`+(p.synth?' · sample sound':''):(p.err?'That file could not be read. Try mp3, wav or m4a.':'No sound yet. Choose an mp3, wav or m4a, or record your voice.');
   $('test').disabled=!p.buf;
   wave();
 }
@@ -374,7 +374,7 @@ function wave(){
   for(let x=0;x<w;x++){let m=0;const o=x*step;for(let j=0;j<step;j+=8){const v=Math.abs(d[o+j]||0);if(v>m)m=v}
     c.fillStyle=x>=st&&x<=en?'#ffc23d':'#ffffff40';const bh=Math.max(1,m*h*.95);c.fillRect(x,(h-bh)/2,1,bh)}
 }
-function openEditor(p){if(!p)return;cur=p;$('dTitle').textContent=p.buf?'Editar botón':'Nuevo sonido';$('dlg').showModal();requestAnimationFrame(syncEditor)}
+function openEditor(p){if(!p)return;cur=p;$('dTitle').textContent=p.buf?'Edit button':'New sound';$('dlg').showModal();requestAnimationFrame(syncEditor)}
 $('dName').addEventListener('input',e=>{cur.name=e.target.value});
 $('dColors').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cur.color=b.dataset.c;syncEditor()}});
 $('dMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){stopPad(cur);cur.mode=b.dataset.m;syncEditor()}});
@@ -383,16 +383,16 @@ $('dEnd').addEventListener('input',e=>{let v=+e.target.value;const st=+$('dStart
 $('dVol').addEventListener('input',e=>{cur.vol=+e.target.value;$('oVol').textContent=Math.round(cur.vol*100)+'%'});
 $('test').addEventListener('click',()=>{const p=cur;trigger(p);if(p.mode==='hold')setTimeout(()=>stopPad(p,.05),1500)});
 $('fileBtn').addEventListener('click',()=>$('file1').click());
-$('file1').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!cur)return;$('dInfo').textContent='Cargando…';stopPad(cur);await loadInto(cur,f);syncEditor()});
+$('file1').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!cur)return;$('dInfo').textContent='Loading…';stopPad(cur);await loadInto(cur,f);syncEditor()});
 
 /* ---------- voice recording ---------- */
 let mr=null,micStream=null,recTimer=null,recPad=null,recDiscard=false;
 async function startRec(){
-  if(!navigator.mediaDevices||!window.MediaRecorder){$('dInfo').textContent='Este navegador no permite grabar. Usa Notas de Voz e importa el archivo.';return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('dInfo').textContent='This browser does not support recording. Use Voice Memos and import the file.';return}
   try{
     setSession('play-and-record');
     micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
-  }catch(e){setSession('playback');$('dInfo').textContent='No hay acceso al micrófono. En el iPhone: Ajustes → Safari → Micrófono → Permitir.';return}
+  }catch(e){setSession('playback');$('dInfo').textContent='No microphone access. On iPhone: Settings → Safari → Microphone → Allow.';return}
   stopAll();
   const types=['audio/mp4','audio/webm;codecs=opus','audio/webm',''];
   const type=types.find(t=>!t||MediaRecorder.isTypeSupported(t));
@@ -402,24 +402,24 @@ async function startRec(){
   mr.onstop=async()=>{
     if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}
     setSession('playback');
-    clearInterval(recTimer);$('rec').classList.remove('on');$('rec').textContent='● Grabar voz';
+    clearInterval(recTimer);$('rec').classList.remove('on');$('rec').textContent='● Record voice';
     const mime=mr.mimeType||type||'audio/mp4';mr=null;
     const p=recPad;recPad=null;if(!p||!chunks.length||recDiscard)return;
     try{await ctx.resume()}catch(e){}
-    const n=pads.filter(x=>/^Mi voz/.test(x.name)).length+1;
+    const n=pads.filter(x=>/^My voice/.test(x.name)).length+1;
     const blob=new Blob(chunks,{type:mime});
-    const f=new File([blob],'Mi voz '+n+(mime.includes('webm')?'.webm':'.m4a'),{type:mime});
+    const f=new File([blob],'My voice '+n+(mime.includes('webm')?'.webm':'.m4a'),{type:mime});
     const hadName=p.name&&!p.synth;
     const ok=await loadInto(p,f);
-    if(ok&&!hadName){p.name='Mi voz '+n;save(p)}
+    if(ok&&!hadName){p.name='My voice '+n;save(p)}
     if(cur===p)syncEditor();else draw();
-    if(!ok&&cur===p)$('dInfo').textContent='No se pudo usar la grabación. Inténtalo otra vez.';
+    if(!ok&&cur===p)$('dInfo').textContent='The recording could not be used. Try again.';
   };
   mr.start();
   const t0=Date.now();
-  $('rec').classList.add('on');$('rec').textContent='■ Detener 0:00';
-  $('dInfo').textContent='Grabando… habla cerca del micrófono.';
-  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('rec').textContent=`■ Detener ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>=120)stopRec()},250);
+  $('rec').classList.add('on');$('rec').textContent='■ Stop 0:00';
+  $('dInfo').textContent='Recording… speak close to the microphone.';
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('rec').textContent=`■ Stop ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>=120)stopRec()},250);
 }
 function stopRec(){if(mr&&mr.state!=='inactive')mr.stop()}
 function stopRecQuiet(){if(mr&&mr.state!=='inactive'){recDiscard=false;mr.stop()}}
